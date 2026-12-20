@@ -1,0 +1,24 @@
+$kind: http-request
+name: ""
+url: http://localhost:5000/api/expenses
+method: POST
+body:
+  type: json
+  content: "{\"description\":\"Rent\",\"amount\":5000,\"paidBy\":\"Vishwas\"}\r
+
+    \r
+
+    {\"description\":\"Rent\",\"amount\":7000,\"paidBy\":\"Aaryan\"}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response is HTML error page", function () {
+          pm.response.to.have.header("Content-Type", "text/html; charset=utf-8");
+          pm.expect(pm.response.text()).to.include("<title>Error</title>");
+      });
+    language: text/javascript
+order: 1000

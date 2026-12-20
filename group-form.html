@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        Create Group — SplitEasy
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5235F8;
+            --primary-hover: #4628E6;
+            --primary-light: #EEF2FF;
+            --primary-border: #C7D2FE;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --text-placeholder: #94A3B8;
+            --bg-canvas: #F8FAFC;
+            --surface: #FFFFFF;
+            --border-subtle: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .spliteasy-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .spliteasy-logo__icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(82, 53, 248, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .spliteasy-logo:hover .spliteasy-logo__icon {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .spliteasy-logo__text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1;
+        }
+
+        .spliteasy-logo__split {
+            color: var(--text-dark);
+        }
+
+        .spliteasy-logo__easy {
+            color: var(--primary);
+        }
+
+        .nav-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 580px;
+            width: 100%;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+        }
+
+        .card-header {
+            margin-bottom: 28px;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Form Elements */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 540px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: var(--surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-box::placeholder {
+            color: var(--text-placeholder);
+        }
+
+        .input-box:hover {
+            border-color: #CBD5E1;
+        }
+
+        .input-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3.5px rgba(82, 53, 248, 0.14);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px 20px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(82, 53, 248, 0.25);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <a href="#top" class="spliteasy-logo">
+            <span class="spliteasy-logo__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 8h13" />
+                    <path d="M14 4l4 4-4 4" />
+                    <path d="M19 16H6" />
+                    <path d="M10 12l-4 4 4 4" />
+                </svg>
+            </span>
+            <span class="spliteasy-logo__text">
+                <span class="spliteasy-logo__split">Split</span><span class="spliteasy-logo__easy">Easy</span>
+            </span>
+        </a>
+        <span class="nav-badge">Group Setup</span>
+    </header>
+
+    <!-- Main Card -->
+    <main class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Create Group</h1>
+                <p class="card-subtitle">Enter your group details and choose how monthly expenses will be split.</p>
+            </div>
+
+            <form id="createGroupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="groupName">Name</label>
+                        <input type="text" id="groupName" class="input-box" , required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="houseNo">Rented House No.</label>
+                        <input type="text" id="houseNo" class="input-box" , required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="monthlyRent">Monthly Rent (₹)</label>
+                        <input type="number" id="monthlyRent" class="input-box" placeholder="₹" min="0" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="monthlySplit">Monthly Split-Up</label>
+                        <select id="monthlySplit" name="monthlySplit" class="input-box" required>
+                            <option value="" disabled selected>Select</option>
+                            <option value="fixed">Fixed</option>
+                            <option value="income">Based on Salary/Pocket Money</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Create Group &rarr;</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('createGroupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const groupData = {
+                id: 'grp_' + Date.now(),
+                name: document.getElementById('groupName').value.trim(),
+                houseNo: document.getElementById('houseNo').value.trim(),
+                monthlyRent: parseFloat(document.getElementById('monthlyRent').value) || 0,
+                splitMode: document.getElementById('monthlySplit').value // 'fixed' or 'income'
+            };
+
+            // Save new group details and reset previous members/expenses for this fresh group
+            localStorage.setItem('spliteasy_group', JSON.stringify(groupData));
+            localStorage.removeItem('spliteasy_members');
+            localStorage.removeItem('spliteasy_expenses');
+
+            // Redirect to the expense dashboard
+            window.location.href = 'group.html';
+        });
+    </script>
+</body>
+
+</html>
