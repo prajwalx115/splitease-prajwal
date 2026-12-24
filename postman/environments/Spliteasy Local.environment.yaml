@@ -1,0 +1,6 @@
+name: Spliteasy Local
+values:
+  - key: access_token
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMjNhNmUwY2Q1NjI5Nzg1YjRhMTkwNCIsIm5hbWUiOiJQb3N0bWFuIFRlc3QgVXNlciIsImVtYWlsIjoicG9zdG1hbi50ZXN0LnVzZXJAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTc0OTg1OTIsImV4cCI6MTc5ODEwMzM5Mn0.AqbLatNGyBFSpPljuBMDSAil12fmzlPmykrpLWx1A7k
+    type: secret
+    enabled: true

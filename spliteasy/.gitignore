@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (keeps MongoDB Atlas URI private)
+.env
+server/.env
+client/.env
+
+# Production builds & logs
+client/dist/
+npm-debug.log*
+.DS_Store

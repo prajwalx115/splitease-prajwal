@@ -1,0 +1,21 @@
+$kind: http-request
+name: ""
+url: http://localhost:5000/api/people
+method: POST
+body:
+  type: json
+  content: '{"name":"Prajwal"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Response has error message", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("error");
+          pm.expect(jsonData.error).to.eql("Description is required");
+      });
+    language: text/javascript
+order: 1000
