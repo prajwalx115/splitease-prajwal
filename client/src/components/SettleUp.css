@@ -1,0 +1,130 @@
+.settle-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.settle-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.settle-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.settle-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.settle-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.settle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    gap: 0.5rem;
+}
+
+.settle-amount {
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+}
+
+.settle-empty {
+    padding: 1rem;
+    text-align: center;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    font-weight: 500;
+}
+
+.settle-muted {
+    color: #6b7280;
+    margin: 0;
+}
+
+.settle-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.settle-balances {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.settle-balances h4 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.balance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.5rem;
+}
+
+.balance-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background: #f3f4f6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.balance-pos {
+    color: #059669;
+    font-weight: 600;
+}
+
+.balance-neg {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.balance-zero {
+    color: #6b7280;
+}
+
+@media (max-width: 480px) {
+    .settle-card {
+        padding: 1rem;
+    }
+
+    .settle-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
