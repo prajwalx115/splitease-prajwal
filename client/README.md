@@ -1,16 +1,39 @@
-# React + Vite
+# SplitEasy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack group expense-splitting web application built with the MERN stack. Create groups, log shared expenses, and automatically calculate simplified settlements.
 
-Currently, two official plugins are available:
+## Live Demo
+- **Frontend (Vercel):** https://spliteasy-prajwal.vercel.app
+- **Backend API (Render):** https://spliteasy-api-zlkf.onrender.com
+- **API Health Check:** https://spliteasy-api-zlkf.onrender.com/api/health
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> *Note: The backend runs on Render's free tier, so the first request after inactivity may take 30–50 seconds to wake up.*
 
-## React Compiler
+## Tech Stack
+- **Frontend:** React, Vite, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas (Mongoose)
+- **Authentication:** JWT (JSON Web Tokens)
+- **Deployment:** Vercel (Frontend) & Render (Backend)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Features
+- User registration and JWT-based authentication
+- Create and manage expense-splitting groups
+- Add and track shared group expenses
+- Automated settlement calculation (`Settle Up`) to minimize transactions
 
-## Expanding the Oxlint configuration
+## API Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/health` | Check API server status |
+| `POST` | `/api/auth/register` | Register a new user |
+| `POST` | `/api/auth/login` | Log in and receive a JWT |
+| `GET / POST` | `/api/groups` | Fetch or create groups |
+| `GET / POST` | `/api/expenses` | Fetch or add group expenses |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Local Setup
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/prajwalx115/splitease-prajwal.git](https://github.com/prajwalx115/splitease-prajwal.git)
+cd splitease-prajwal
